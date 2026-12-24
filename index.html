@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neel Patel, software developer</title>
+  <meta name="description" content="Neel Patel is a computer science student at Rutgers who builds terminal apps, shells and network servers.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=10">
+</head>
+<body>
+  <svg class="clock" viewBox="0 0 1000 1000" aria-hidden="true">
+    <defs>
+      <path id="arc-top" d="M52 500a448 448 0 0 1 896 0"/>
+      <path id="arc-bottom" d="M28 500a472 472 0 0 0 944 0"/>
+    </defs>
+    <circle class="dial" cx="500" cy="500" r="496"/>
+    <text><textPath href="#arc-top" startOffset="50%">Rutgers University</textPath></text>
+    <text><textPath href="#arc-bottom" startOffset="50%" id="stamp"></textPath></text>
+    <line class="hour" id="hour" x1="500" y1="500" x2="500" y2="215"/>
+    <line class="minute" id="minute" x1="500" y1="500" x2="500" y2="110"/>
+    <line class="second" id="second" x1="500" y1="500" x2="500" y2="75"/>
+    <circle class="pin" cx="500" cy="500" r="15"/>
+  </svg>
+
+  <main>
+    <div class="hero">
+      <div class="top">
+        <section class="about" id="about" aria-labelledby="name">
+          <div class="glass">
+            <h1 id="name">Neel Patel</h1>
+            <p>I'm a computer science student at Rutgers, graduating in May 2027. I like systems and networking, and most of what I build runs in a terminal.</p>
+            <p>I also teach coding and robotics at iCode Chatham, to students ages 7 to 16.</p>
+            <p class="open-to">I'm looking for software internships and <span class="keep">new-grad</span> roles in 2027.</p>
+            <a class="email" href="mailto:neel05@icloud.com">neel05@icloud.com</a>
+          </div>
+        </section>
+
+        <nav class="terminal" id="terminal" aria-label="Links">
+          <div class="history" id="history" aria-hidden="true"></div>
+          <ul class="menu" id="menu"></ul>
+          <noscript>
+            <ul class="menu">
+              <li><a href="https://www.linkedin.com/in/neel-patel-1b29652a6">LinkedIn</a></li>
+              <li><a href="https://github.com/NeelPPatel05">GitHub</a></li>
+              <li><a href="assets/Neel_Patel_Resume.pdf">Resume</a></li>
+            </ul>
+          </noscript>
+          <p class="hint"><span class="hint-keys">Use the arrow keys and Enter, or click.</span><span class="hint-touch">Tap a line to open it.</span></p>
+        </nav>
+      </div>
+    </div>
+
+    <section class="projects" aria-labelledby="projects-label">
+      <h2 id="projects-label">Projects</h2>
+      <div class="cards">
+        <article class="card" id="termiball">
+          <div class="card-body">
+            <img src="assets/projects/termiball.webp" width="640" height="520" alt="Termiball showing Oklahoma City 95, Detroit 104 with 11:27 left in the fourth quarter">
+            <div class="card-text">
+              <h3><a href="https://github.com/NeelPPatel05/Termiball">Termiball</a></h3>
+              <p>Follow live NBA games without leaving the terminal. Scores, box scores and play-by-play refresh every 15 seconds.</p>
+              <p class="tech">Python, curses, ESPN API</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="mysh">
+          <div class="card-body">
+            <img src="assets/projects/mysh.webp" width="640" height="520" alt="A mysh session running a pipeline, a file redirect and a conditional command">
+            <div class="card-text">
+              <h3><a href="https://github.com/NeelPPatel05/myshell">mysh</a></h3>
+              <p>A Unix shell with pipelines, input and output redirection, built-in commands and and/or conditionals.</p>
+              <p class="tech">C, POSIX, Make</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="nimd">
+          <div class="card-body">
+            <img src="assets/projects/nimd.webp" width="640" height="520" alt="A Nim board partway through a game, with the stones already taken shown as outlines">
+            <div class="card-text">
+              <h3><a href="https://github.com/NeelPPatel05/Nim-game">nimd</a></h3>
+              <p>A game server for Nim. It pairs players over TCP and runs each match in its own thread, so many games can go at once.</p>
+              <p class="tech">C, TCP sockets, pthreads</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="rudp">
+          <div class="card-body">
+            <img src="assets/projects/rudp.webp" width="640" height="520" alt="Packets between a client and server. One reply is lost, so the client times out and sends the data again">
+            <div class="card-text">
+              <h3><a href="https://github.com/NeelPPatel05/reliable-udp">Reliable UDP</a></h3>
+              <p>Gets every message through a network that drops packets. Built on a course skeleton; I wrote the handshake, data transfer and teardown.</p>
+              <p class="tech">Python, UDP sockets, Wireshark</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <section class="window" id="resume" role="dialog" aria-labelledby="resume-title" tabindex="-1" hidden>
+    <header class="window-bar" id="resume-bar">
+      <h2 id="resume-title">Resume</h2>
+      <button class="window-close" id="resume-close" type="button" aria-label="Close resume">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </header>
+    <div class="window-page" id="resume-page"></div>
+    <footer class="window-actions">
+      <a href="assets/Neel_Patel_Resume.pdf" download="Neel_Patel_Resume.pdf" target="_blank">Download</a>
+      <a href="assets/Neel_Patel_Resume.pdf" target="_blank" rel="noopener">View full page</a>
+    </footer>
+  </section>
+
+  <script src="js/main.js?v=10"></script>
+</body>
+</html>

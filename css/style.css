@@ -1,0 +1,335 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../assets/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("../assets/fonts/commit-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  /* from the sunset palette */
+  --navy: #272b3f;
+  --plum: #443d51;
+  --night: #221e29;
+  --mauve: #63505f;
+  --rose: #895d65;
+  --rose-light: #c99aa2;
+
+  --text: #f0ecef;
+  --muted: #b3a9b8;
+  --sans: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --mono: "Commit Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  color: var(--text);
+  font: 1.0625rem/1.55 var(--sans);
+  overflow-x: clip;
+}
+
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2.5rem 5rem;
+}
+
+html { background: var(--night); }
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(160deg, var(--navy), #1d1c29);
+}
+
+/* Giant clock. js/main.js turns the hands and writes the date and time */
+.clock {
+  position: fixed;
+  z-index: -1;
+  left: 50%;
+  top: 48svh;
+  width: min(94svh, 94vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  font: 32px var(--mono);
+}
+
+.dial { fill: rgb(68 61 81 / .3); stroke: var(--mauve); stroke-width: 5; }
+.clock text { fill: var(--rose-light); text-anchor: middle; white-space: pre; }
+.clock line { transform-origin: 500px 500px; }
+.hour { stroke: var(--rose); stroke-width: 17; }
+.minute { stroke: var(--rose); stroke-width: 11; }
+.second { stroke: var(--rose-light); stroke-width: 5; }
+.pin { fill: var(--rose-light); }
+
+.hero {
+  display: grid;
+  align-content: center;
+  min-height: 96svh;
+  padding-block: 3.5rem;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: stretch;
+}
+
+/* About card */
+.about {
+  position: relative;
+  perspective: 900px;
+  display: grid;
+}
+
+.glass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  min-height: 26rem;
+  padding: 2.25rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(255 255 255 / .2);
+  background:
+    radial-gradient(22rem circle at var(--mx, 20%) var(--my, 0%), rgb(255 255 255 / .12), transparent 70%),
+    rgb(68 61 81 / .5);
+  -webkit-backdrop-filter: blur(9px) saturate(1.2);
+  backdrop-filter: blur(9px) saturate(1.2);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(12 10 16 / .7);
+  transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transition: transform .25s ease-out;
+  animation: pop .5s cubic-bezier(.2, .9, .3, 1.15) backwards;
+}
+
+.tilting > :is(.glass, .card-body) { transition-duration: .08s; }
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.92); }
+}
+
+h1 {
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.035em;
+  margin-bottom: .5rem;
+}
+
+.glass p { max-width: 38ch; }
+.open-to { font-weight: 650; }
+.keep { white-space: nowrap; }
+
+.email {
+  align-self: flex-start;
+  margin-top: auto;
+  color: inherit;
+  text-underline-offset: .25em;
+}
+
+/* Terminal menu */
+.terminal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 26rem;
+  padding: 1.75rem;
+  border-radius: .5rem;
+  background: rgb(30 26 37 / .88);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  font: clamp(1rem, 1.3vw, 1.125rem)/1.5 var(--mono);
+}
+
+.history { white-space: pre-wrap; min-height: 1.5em; }
+.prompt { color: var(--muted); }
+
+.menu { list-style: none; padding: 0; margin: .75rem -.75rem; }
+
+.menu :is(a, button) {
+  display: flex;
+  gap: 1.5ch;
+  width: 100%;
+  padding: .3rem .75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu .label { flex: 0 0 13ch; }
+.menu .detail { color: var(--muted); }
+
+.menu .selected { background: var(--rose); color: #fff; }
+.menu .selected .detail { color: #fff; }
+.menu :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.hint { margin-top: auto; padding-top: 1rem; color: var(--muted); font-size: .875rem; }
+.hint-touch { display: none; }
+
+/* Projects */
+.projects { margin-top: 0; }
+
+.projects h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 1.25rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  perspective: 900px;
+  scroll-margin: 2rem;
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: .5rem;
+  background:
+    radial-gradient(16rem circle at var(--mx, 0%) var(--my, 0%), rgb(255 255 255 / .09), transparent 70%),
+    var(--night);
+  transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transition: transform .25s ease-out;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-text { padding: 1.25rem 1.5rem; font-size: 1rem; line-height: 1.45; }
+
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: .35rem; }
+h3 a { color: inherit; text-decoration: none; }
+h3 a::after { content: ""; position: absolute; inset: 0; }
+
+.card:has(a):hover h3 a { text-decoration: underline; text-underline-offset: .2em; }
+.card:has(a:focus-visible) .card-body { outline: 3px solid var(--rose-light); outline-offset: 3px; }
+.card h3 a:focus-visible { outline: none; }
+
+.tech { margin-top: .6rem; color: var(--muted); font-size: .9rem; }
+
+/* Resume window */
+.window {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(42rem, 94vw);
+  height: min(56rem, 88svh);
+  overflow: hidden;
+  border: 1px solid var(--mauve);
+  border-radius: .5rem;
+  background: var(--night);
+  box-shadow: 0 2rem 5rem rgb(8 6 12 / .75);
+}
+
+.window[hidden] { display: none; }
+.window:focus { outline: none; }
+
+.window-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--plum);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.window-bar h2 { padding: .55rem 1rem; font: 1rem/1.5 var(--mono); }
+.window.dragging .window-bar { cursor: grabbing; }
+
+.window-close {
+  width: 3.25rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.window-close svg { display: block; width: 1rem; margin: auto; stroke: currentColor; stroke-width: 1.75; }
+.window-close:hover { background: #d92d3a; color: #fff; }
+.window-close:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+.window-page { flex: 1; min-height: 0; display: grid; }
+.window-page iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.window-page p { margin: auto; padding: 2rem; max-width: 34ch; text-align: center; }
+/* otherwise the PDF grabs the mouse mid-drag */
+.window.dragging iframe { pointer-events: none; }
+
+.window-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: .75rem; }
+
+.window-actions a {
+  padding: .6rem 1rem;
+  border: 1px solid var(--rose);
+  border-radius: .3rem;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.window-actions a:first-child { background: var(--rose); color: #fff; }
+.window-actions a:hover { border-color: var(--rose-light); }
+.window-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 1060px) {
+  .cards { grid-template-columns: 1fr; }
+  .top { gap: 3rem; }
+}
+
+@media (max-width: 860px) {
+  main { padding-inline: 1.25rem; }
+  /* one column, so the clock gets its own space up top */
+  .clock { position: absolute; top: 1rem; width: min(92vw, 60svh); transform: translateX(-50%); font-size: 42px; }
+  .hero { min-height: 0; padding-block: calc(min(92vw, 60svh) + 3rem) 4rem; }
+  .top { grid-template-columns: 1fr; gap: 3rem; }
+  .glass { min-height: 24rem; padding: 1.75rem; }
+  .terminal { min-height: 24rem; padding: 1.25rem; }
+}
+
+@media (max-width: 560px) {
+  .card-body { grid-template-columns: 1fr; }
+  .card img { height: auto; aspect-ratio: 640 / 520; }
+  .menu .detail { display: none; }
+}
+
+@media (hover: none) {
+  .hint-keys { display: none; }
+  .hint-touch { display: inline; }
+  .menu :is(a, button) { padding-block: .6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass { animation: none; }
+  .glass, .card-body { transform: none; }
+}
