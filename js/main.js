@@ -36,6 +36,7 @@ const menus = {
       { label: "LinkedIn", url: "https://www.linkedin.com/in/neel-patel-1b29652a6" },
       { label: "GitHub", menu: "github" },
       { label: "Resume", window: true },
+      { label: "Other Pages", menu: "pages" },
     ],
   },
   github: {
@@ -47,6 +48,14 @@ const menus = {
       { label: "nimd", detail: "a multiplayer game server", url: `${GITHUB}/Nim-game` },
       { label: "Reliable UDP", detail: "delivery that survives loss", url: `${GITHUB}/reliable-udp` },
       { label: "More", detail: "all my repos", url: `${GITHUB}?tab=repositories` },
+      { label: "..", detail: "back", menu: "main" },
+    ],
+  },
+  // other pages on this site, each one lives in its own folder
+  pages: {
+    command: "ls pages",
+    items: [
+      { label: "Label Maker", detail: "prints to a Phomemo D30", url: "label-maker/" },
       { label: "..", detail: "back", menu: "main" },
     ],
   },
@@ -116,7 +125,7 @@ function openMenu(name, focus) {
   historyEl.replaceChildren(prompt, typed);
 
   menuEl.replaceChildren(...menus[name].items.map(buildItem));
-  // land back on GitHub when leaving its list
+  // land back on the line that opened the list
   const start = Math.max(0, menus[name].items.findIndex((item) => item.menu === from));
   select(name === "main" ? start : 0, focus);
 

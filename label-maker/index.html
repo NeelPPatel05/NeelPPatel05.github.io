@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Label Studio</title>
+<meta name="theme-color" content="#000000">
+<script>var t='contrast';try{t=localStorage.getItem('ls-theme')||'contrast'}catch(e){}if(t!=='dark'&&t!=='mint')document.documentElement.dataset.theme=t;</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>Label Studio</div>
+  <div class="hright"><button class="theme" id="themeBtn" aria-label="Change theme" aria-haspopup="true"></button><div class="tmenu" id="themeMenu" hidden role="menu"></div><button class="conn" id="connBtn"><span class="dot"></span><span id="connText">Connect<span class="long"> printer</span></span></button></div>
+</header>
+
+<div class="wrap">
+  <section class="stage">
+    <div class="liner"><div class="paper" id="paper"><canvas id="preview" width="320" height="96"></canvas></div></div>
+    <div class="meta">
+      <div class="l"><span id="sizeText">12 × 40 mm</span><button class="dots" id="dotsBtn" aria-pressed="false" title="See the exact dots the printer will make">Print dots</button></div>
+      <div class="orient" role="group" aria-label="Orientation">
+        <button data-orient="h" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="5" width="13" height="6" rx="1.5"/></svg>Horizontal</button>
+        <button data-orient="v" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="1.5" width="6" height="13" rx="1.5"/></svg>Vertical</button>
+      </div>
+    </div>
+    <div class="printbar"><div class="in">
+  <div class="stepper"><button id="cMinus" aria-label="Fewer copies">−</button><span id="copies">1×</span><button id="cPlus" aria-label="More copies">+</button></div>
+  <button class="printbtn" id="printBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span id="printText">Print</span></button>
+</div></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button data-tab="styles" aria-selected="true">Styles</button>
+    <button data-tab="text" aria-selected="false">Text</button>
+    <button data-tab="fonts" aria-selected="false">Fonts</button>
+    <button data-tab="borders" aria-selected="false">Borders</button>
+    <button data-tab="emoji" aria-selected="false">Emoji</button>
+    <button data-tab="extras" aria-selected="false">Extras</button>
+    <button data-tab="label" aria-selected="false">Label &amp; Print</button>
+    <button data-tab="saved" aria-selected="false">Saved</button>
+  </nav>
+
+  <section class="panel show" id="p-styles">
+    <h3>One-tap styles</h3>
+    <label class="ck" style="margin:0 0 12px"><input type="checkbox" data-bind="keepMine"> Keep my text and emoji when switching styles</label>
+    <div class="chips" id="presetCats"></div>
+    <div class="grid g2" id="presetGrid"></div>
+    <p class="hint">Styles change the font, border and effects. With this on, your own words and emoji stay put. Turn it off to let a style bring its own emoji.</p>
+  </section>
+
+  <section class="panel" id="p-text">
+    <h3>Text</h3>
+    <textarea id="text" rows="2" placeholder="Type your label"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="tog" data-toggle="bold" style="font-weight:800">B</button>
+      <button class="tog" data-toggle="italic" style="font-style:italic;font-family:Georgia,serif">I</button>
+      <button class="tog" data-toggle="underline" style="text-decoration:underline">U</button>
+      <button class="tog" data-toggle="upper" style="font-size:12px">AA</button>
+      <div class="seg" data-set="align">
+        <button data-v="left">Left</button><button data-v="center">Mid</button><button data-v="right">Right</button>
+      </div>
+    </div>
+    <div id="vTextRow" hidden>
+      <h3>Vertical text</h3>
+      <div class="seg" data-set="vText"><button data-v="stack">Stacked letters</button><button data-v="words">Word per line</button><button data-v="typed">As typed</button></div>
+    </div>
+    <h3>Effect</h3>
+    <div class="seg" data-set="effect">
+      <button data-v="fill">Solid</button><button data-v="outline">Outline</button><button data-v="shadow">Shadow</button><button data-v="reverse">Highlight</button>
+    </div>
+    <h3>Size &amp; spacing</h3>
+    <label class="ck"><input type="checkbox" data-bind="autoSize"> Auto-fit text to the label</label>
+    <label class="sl">Text size <input type="range" min="6" max="140" data-bind="fontSize"><output data-out="fontSize"></output></label>
+    <label class="sl">Line spacing <input type="range" min="0.7" max="1.6" step="0.05" data-bind="lineHeight"><output data-out="lineHeight"></output></label>
+    <label class="sl">Letter spacing <input type="range" min="-3" max="12" step="0.5" data-bind="letterSpacing"><output data-out="letterSpacing"></output></label>
+    <label class="sl">Move ↔ <input type="range" min="-60" max="60" data-bind="dx"><output data-out="dx"></output></label>
+    <label class="sl">Move ↕ <input type="range" min="-40" max="40" data-bind="dy"><output data-out="dy"></output></label>
+    <div class="row" style="margin-top:12px"><button class="btn small" id="resetPos">Re-center text</button></div>
+  </section>
+
+  <section class="panel" id="p-fonts">
+    <div class="chips" id="fontCats"></div>
+    <input type="search" id="fontSearch" placeholder="Search fonts" style="margin-bottom:10px">
+    <div class="grid fonts" id="fontGrid"></div>
+  </section>
+
+  <section class="panel" id="p-borders">
+    <h3>Borders</h3>
+    <div class="grid g2" id="borderGrid"></div>
+    <label class="sl">Thickness <input type="range" min="1" max="4" step="1" data-bind="borderWeight"><output data-out="borderWeight"></output></label>
+  </section>
+
+  <section class="panel" id="p-emoji">
+    <h3>Tap a spot, then an emoji</h3>
+    <div class="slots">
+      <div class="slot" data-slot="iconL"><em>Left</em><span id="slotL"></span><button class="x" data-clear="iconL" aria-label="Clear left">×</button></div>
+      <div class="slot" data-slot="iconR"><em>Right</em><span id="slotR"></span><button class="x" data-clear="iconR" aria-label="Clear right">×</button></div>
+      <div class="slot" data-slot="text"><em>In text</em><span>Aa</span></div>
+    </div>
+    <label class="sl">Emoji size <input type="range" min="0.4" max="1.3" step="0.05" data-bind="iconScale"><output data-out="iconScale"></output></label>
+    <div class="chips" id="emojiCats" style="margin-top:12px"></div>
+    <div class="grid emojis" id="emojiGrid"></div>
+    <p class="hint">Shown the way they print: black and white.</p>
+  </section>
+
+  <section class="panel" id="p-extras">
+    <h3>Background pattern</h3>
+    <div class="grid g3" id="patternGrid"></div>
+    <label class="ck"><input type="checkbox" data-bind="knockout"> White box behind the text</label>
+    <h3>Picture</h3>
+    <div class="row">
+      <label class="btn" style="display:inline-block">Add a picture<input type="file" id="imgInput" accept="image/*" hidden></label>
+      <button class="btn danger" id="imgRemove" hidden>Remove</button>
+    </div>
+    <div id="imgOpts" hidden>
+      <div class="row"><div class="seg" data-set="imgPos"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="fill">Whole label</button></div></div>
+      <label class="sl">Brightness <input type="range" min="-80" max="80" data-bind="imgBright"><output data-out="imgBright"></output></label>
+      <label class="sl">Contrast <input type="range" min="-50" max="100" data-bind="imgContrast"><output data-out="imgContrast"></output></label>
+      <label class="ck"><input type="checkbox" data-bind="imgLine"> Line-art mode (crisp, no dots)</label>
+    </div>
+    <h3>More</h3>
+    <label class="ck"><input type="checkbox" data-bind="invert"> White on black (invert)</label>
+    <div class="row" style="margin-top:12px" id="dateBtns"></div>
+  </section>
+
+  <section class="panel" id="p-label">
+    <h3>Label size</h3>
+    <div class="chips" id="sizeChips"></div>
+    <div class="row">
+      <label style="flex:1;font-size:13px;color:var(--muted)">Length (mm)<input type="number" min="10" max="120" step="1" id="customW"></label>
+      <label style="flex:1;font-size:13px;color:var(--muted)">Width (mm)<input type="number" min="6" max="15" step="1" id="customH"></label>
+    </div>
+    <label class="ck"><input type="checkbox" data-bind="continuous"> Continuous roll (no pre-cut stickers)</label>
+    <h3>Printing</h3>
+    <label class="sl">Darkness <input type="range" min="1" max="8" step="1" data-bind="density"><output data-out="density"></output></label>
+    <label class="ck"><input type="checkbox" data-bind="flip"> Flip 180° (if labels come out upside down)</label>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="connBtn2">Connect printer</button>
+      <button class="btn small" id="connAll">Printer not listed?</button>
+    </div>
+    <div class="note" id="btNote">Printing uses Bluetooth in the browser. It works in Chrome or Edge on a laptop or Android, and in the Bluefy browser on iPhone. Turn the D30 on, then tap Connect and pick the device starting with “D30”.</div>
+    <details class="btlog" style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:600;font-size:14px">Connection log <span id="appVer" style="font-weight:400;color:var(--muted);font-size:12.5px"></span></summary>
+      <div id="btLog" style="font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;max-height:220px;overflow:auto;white-space:pre-wrap"></div>
+      <div class="row" style="margin-top:8px"><button class="btn small" id="btLogCopy">Copy log</button><button class="btn small" id="btLogClear">Clear</button></div>
+    </details>
+  </section>
+
+  <section class="panel" id="p-saved">
+    <h3>My styles</h3>
+    <div class="row"><input type="text" id="styleName" placeholder="Name this style" style="flex:1"><button class="btn primary" id="saveStyleBtn">Save style</button></div>
+    <p class="hint">Saves the look (font, border, emoji, pattern, effects) without the text, so you can reuse it on any label.</p>
+    <div class="grid g2" id="myStyleGrid" style="margin-top:10px"></div>
+    <h3>My labels</h3>
+    <div class="row"><input type="text" id="saveName" placeholder="Name this label" style="flex:1"><button class="btn primary" id="saveBtn">Save label</button></div>
+    <p class="hint">Saves the whole label, text and all.</p>
+    <div class="saved" id="savedList"></div>
+    <h3>Backup</h3>
+    <p class="hint" style="margin-top:0">Saved items live in this browser only. Copy a backup code to move them to another browser, like Bluefy.</p>
+    <div class="row" style="margin-top:8px"><button class="btn" id="backupCopy">Copy backup code</button><button class="btn" id="backupShow">Restore from code</button></div>
+    <div id="backupBox" hidden style="margin-top:10px">
+      <textarea id="backupText" rows="3" placeholder="Paste a backup code here" style="font-size:13px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="backupRestore">Restore</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
