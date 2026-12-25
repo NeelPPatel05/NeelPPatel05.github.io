@@ -19,9 +19,9 @@ Then go to http://localhost:8000
 - `css/style.css` has the colors at the top
 - `assets/` has the resume, fonts and project images. To update the resume, replace `Neel_Patel_Resume.pdf` and keep the name
 
-## Adding another page
+## Adding another app
 
-Put it in its own folder with an `index.html`, then add a line for it under `pages` in `js/main.js`. It shows up in the terminal under Other Pages.
+Put it in its own folder with an `index.html`, then add a line for it under `apps` in `js/main.js`. It shows up in the terminal under Apps.
 
 `label-maker/` is a copy of my [Phomemo-Label-Maker-Tool](https://github.com/NeelPPatel05/Phomemo-Label-Maker-Tool) repo, so copy the files over again if that changes.
 

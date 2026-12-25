@@ -36,7 +36,7 @@ const menus = {
       { label: "LinkedIn", url: "https://www.linkedin.com/in/neel-patel-1b29652a6" },
       { label: "GitHub", menu: "github" },
       { label: "Resume", window: true },
-      { label: "Other Pages", menu: "pages" },
+      { label: "Apps", menu: "apps" },
     ],
   },
   github: {
@@ -51,9 +51,9 @@ const menus = {
       { label: "..", detail: "back", menu: "main" },
     ],
   },
-  // other pages on this site, each one lives in its own folder
-  pages: {
-    command: "ls pages",
+  // apps hosted on this site, each one lives in its own folder
+  apps: {
+    command: "ls apps",
     items: [
       { label: "Label Maker", detail: "prints to a Phomemo D30", url: "label-maker/" },
       { label: "..", detail: "back", menu: "main" },
